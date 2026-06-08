@@ -1,0 +1,71 @@
+/* StudySnap — Crop Overlay Styles */
+
+#studysnap-crop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  cursor: crosshair;
+  user-select: none;
+}
+
+#studysnap-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(1px);
+}
+
+#studysnap-hint {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 10, 10, 0.88);
+  color: #fff;
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 8px 18px;
+  border-radius: 100px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+  animation: studysnap-fadein 0.2s ease;
+}
+
+#studysnap-selection {
+  position: absolute;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.3),
+    0 0 20px rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 2px;
+}
+
+/* Corner handles */
+#studysnap-selection::before,
+#studysnap-selection::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 1px;
+}
+#studysnap-selection::before {
+  top: -4px;
+  left: -4px;
+}
+#studysnap-selection::after {
+  bottom: -4px;
+  right: -4px;
+}
+
+@keyframes studysnap-fadein {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
